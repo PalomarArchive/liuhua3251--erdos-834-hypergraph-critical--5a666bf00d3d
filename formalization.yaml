@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 834 (Part ii): A 3-Critical 3-Uniform Hypergraph with Minimum Degree 7"
+  description: >-
+    Lean 4 formalization of Part (ii) of Erdős Problem 834 (Erdős–Lovász 1975;
+    resolved by Ruiliang Li 2025, arXiv:2512.24850): an explicit 3-uniform
+    hypergraph on 9 vertices with 22 edges, chromatic number 3, edge- and
+    vertex-criticality for 2-colorability, and minimum vertex degree 7.
+  authors:
+    - "liuhua (GitHub: liuhua3251)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "liuhua (GitHub: liuhua3251)"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C65", "05C15", "05C35"]
+
+sources:
+  - title: "On an Erdős–Lovász problem: 3-critical 3-graphs of minimum degree 7"
+    authors:
+      - "Ruiliang Li"
+    id: "https://arxiv.org/abs/2512.24850"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2512.24850"
+    relationship: "formalizes"
+    note: "Formalizes Theorem 1.2 / Section 4 (explicit 9-vertex, 22-edge 3-uniform 3-critical hypergraph with minimum degree 7)."
+    license: "arXiv.org perpetual non-exclusive license"
+    author_endorsement: "not-contacted"
+  - title: "Problems and results on 3-chromatic hypergraphs and some related questions"
+    authors:
+      - "Paul Erdős"
+      - "László Lovász"
+    id: "MR0382050"
+    type: "article"
+    location: "Infinite and Finite Sets, Colloq. Math. Soc. János Bolyai, Vol. 10, North-Holland, 1975, pp. 609–627"
+    relationship: "background"
+    note: "Original problem statement (Erdős Problem #834)."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/834.lean"
+    relationship: "builds-on"
+    note: "Matches the verbatim theorem statement `Erdos834.erdos_834.parts.ii` and `Finset` hypergraph definitions from `FormalConjectures/ErdosProblems/834.lean` and `Hypergraph/Finite.lean`."
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: "independent"
+    note: "Independent formalization effort on Erdős Problem 834."
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "independent"
+    note: "Independent formalization effort on Erdős Problem 834."
+
+status:
+  scope: >-
+    Formalizes Part (ii) of Erdős Problem 834 (`Erdos834.erdos_834.parts.ii`,
+    Theorem 1.2 / Section 4 of Li 2025): existence of a 3-uniform hypergraph on
+    `Fin 9` with chromatic number 3, edge-criticality, vertex-criticality, and
+    minimum degree at least 7. Does not formalize Part (i) (the transversal
+    criticality bound `τ`-critical ⇒ `δ ≤ 6`, Section 3 of Li 2025).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Gemini CLI / Agent"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib v4.36.0; Python 3 used for exhaustive independent verification of the 9-vertex 22-edge witness and certificates."
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Structured formalization of Li's explicit 9-vertex 22-edge 3-uniform hypergraph using kernel-verified `decide` over finite Boolean/List domains bridged cleanly to `Finset`."
+  spend_usd: "not tracked"
+  notes: "Human-directed AI-assisted formalization with independent Python verification of all hypergraph properties and certificates."
+
+fidelity:
+  divergences: >-
+    Vertices are 0-indexed (`Fin 9` instead of `{1, ..., 9}` in Li 2025). Non-2-colorability
+    is proved by kernel `decide` over all 256 normalized Boolean 2-colorings (fixing vertex 0
+    to color 0 by symmetry) rather than the paper's case analysis in Lemma 4.3, and
+    vertex-criticality is deduced directly from minimum degree ≥ 7 and edge-criticality.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "liuhua (GitHub: liuhua3251)"
+  notes: >-
+    Checked verbatim alignment of `Challenge.lean` and `Solution.lean` against
+    `FormalConjectures/ErdosProblems/834.lean`, confirmed zero `sorry` outside
+    `Challenge.lean`, zero `native_decide`, and standard axioms only.
+
+alignment:
+  namespace: "Erdos834"
+  statements:
+    - source: "Theorem 1.2 / Theorem 4.1 (Li 2025, arXiv:2512.24850)"
+      lean: "Erdos834.erdos_834.parts.ii"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to the Formal Conjectures statement `Erdos834.erdos_834.parts.ii`."
+
+acknowledgements: >-
+  Mathlib community, Google DeepMind Formal Conjectures (`FormalConjectures/ErdosProblems/834.lean`),
+  and Ruiliang Li (arXiv:2512.24850) for the explicit 9-vertex 22-edge construction and certificates.

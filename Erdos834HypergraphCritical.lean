@@ -1,0 +1,3 @@
+module
+
+public import Erdos834HypergraphCritical.Hypergraph
